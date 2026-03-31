@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+
+<div class="floating-icons">
+    <span>💸</span><span>✈️</span><span>🍕</span><span>🏠</span><span>👥</span>
+</div>
+
+<script>
+fetch("http://127.0.0.1:5000/user", { credentials: "include" })
+.then(res => {
+    if (!res.ok) window.location.href = "index.html";
+    return res.json();
+})
+.then(data => {
+    if (!data.email) window.location.href = "index.html";
+    document.getElementById("username").innerText =
+        "Welcome, " + data.name;
+});
+</script>
+
+<div class="hero">
+    <h1 id="username">Welcome</h1>
+    <p>Ready to split your expenses?</p>
+    <button onclick="startApp()">Start Splitting</button>
+</div>
+
+<script>
+function startApp() {
+    window.location.href = "app.html";
+}
+</script>
+
+</body>
+</html>

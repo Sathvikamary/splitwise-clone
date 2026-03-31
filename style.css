@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1d2671, #c33764, #ff6a00, #00c9ff);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+/* FLOATING ICONS */
+.floating-icons span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 10s linear infinite;
+}
+
+.floating-icons span:nth-child(1){ left:10%;}
+.floating-icons span:nth-child(2){ left:30%;}
+.floating-icons span:nth-child(3){ left:50%;}
+.floating-icons span:nth-child(4){ left:70%;}
+.floating-icons span:nth-child(5){ left:90%;}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity:0 }
+    to { transform: translateY(-110vh); opacity:1 }
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-top: 150px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 20px white;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(45deg,#ffcc00,#ff6a00);
+    margin-top: 10px;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.glass {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* BALANCE */
+.balance-card {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.positive { color: #00ffcc; }
+.negative { color: #ff6b6b; }
+
+/* OPTIONS */
+.options {
+    display: grid;
+    grid-template-columns: repeat(2,150px);
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.options div {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.options div:hover {
+    transform: scale(1.1);
+}

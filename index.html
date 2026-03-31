@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose Split</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+
+<div class="floating-icons">
+    <span>💸</span><span>✈️</span><span>🍕</span><span>🏠</span><span>👥</span>
+</div>
+
+<script>
+fetch("http://127.0.0.1:5000/user", { credentials: "include" })
+.then(res => {
+    if (!res.ok) window.location.href = "index.html";
+    return res.json();
+})
+.then(data => {
+    if (!data.email) window.location.href = "index.html";
+});
+</script>
+
+<div class="center-box">
+    <h2>Where do you want to split?</h2>
+
+    <div class="options">
+        <div onclick="next()">✈️ Travel</div>
+        <div onclick="next()">🍕 Party</div>
+        <div onclick="next()">🏠 Rent</div>
+        <div onclick="next()">👫 Friends</div>
+    </div>
+</div>
+
+<script>
+function next() {
+    window.location.href = "welcome.html";
+}
+</script>
+
+</body>
+</html>
